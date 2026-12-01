@@ -30,6 +30,12 @@ Chaque projet est composé de blocs : `photos`, `youtube`, `featured` (grande vi
   l'URL `youtu.be/XXXXXXXXXXX`).
 - Instagram : coller l'URL du post/reel dans un bloc `instagram`, puis lancer
   `python3 tools/optimize.py` pour récupérer son aperçu.
+- Vidéo MP4 (hébergée sur le site) : la compresser d'abord (GitHub refuse les fichiers de
+  plus de 100 Mo), puis la placer dans `assets/video/` et son aperçu (une image JPEG) dans
+  `assets/img/`, lancer `python3 tools/optimize.py` et ajouter
+  `{ src: "assets/video/nom.mp4", cover: "nom-apercu", ratio: "9/16" }` dans un bloc `video`.
+  Compression conseillée :
+  `ffmpeg -i entree.mp4 -vf fps=30 -c:v libx264 -preset slow -crf 24 -maxrate 6M -bufsize 12M -c:a aac -b:a 128k -movflags +faststart sortie.mp4`
 - Vidéo Adobe : ajouter `{ id: "...", ratio: "9/16" }` dans un bloc `adobe`, puis
   lancer `python3 tools/optimize.py`.
 
