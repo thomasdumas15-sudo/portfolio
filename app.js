@@ -13,7 +13,7 @@
      Chaque image existe en 900 px (thumb/) et 1800 px, en .avif et .jpg.
      `sizes` indique au navigateur la largeur affichée pour choisir la bonne. */
   // Version des images : à augmenter après avoir remplacé des fichiers, pour forcer leur rechargement.
-  const V = "?v=2";
+  const V = "?v=3";
   function pic(name, { alt = "", sizes = "(max-width: 720px) 100vw, 50vw", eager = false, cls = "" } = {}) {
     const [w, h] = M[name] || [1600, 1200];
     const base = `assets/img/`;
