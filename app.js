@@ -131,6 +131,18 @@
         ${wide.length ? `<div class="tiles tiles--wide">${wide.map(tile).join("")}</div>` : ""}`;
     },
 
+    // Vidéos hébergées sur le site (assets/video/) : aperçu, lecture au clic.
+    video: b => `${blockHead({ ...b, count: b.items.length })}
+      <div class="tiles ${b.items.every(v => v.ratio === "9/16") ? "tiles--vertical" : "tiles--wide"}">${b.items.map((v, i) => `
+        <button type="button" class="tile" data-video="file" data-src="${esc(v.src)}" data-poster="${v.cover ? `assets/img/${esc(v.cover)}.jpg` : ""}" data-ratio="${esc(v.ratio || "16/9")}" aria-label="Lire ${esc(v.label || `la vidéo ${i + 1}`)}">
+          <span class="tile__media" style="aspect-ratio:${v.ratio || "16/9"}">
+            ${v.cover ? pic(v.cover, { sizes: v.ratio === "9/16" ? "(max-width: 720px) 50vw, 25vw" : "(max-width: 720px) 100vw, 50vw", cls: "media-fill" }) : ""}
+            ${playIcon}
+          </span>
+          ${v.label ? `<span class="tile__label">${esc(v.label)}</span>` : ""}
+        </button>`).join("")}
+      </div>`,
+
     // Posts Instagram : aperçu local, la publication s'ouvre au clic.
     instagram: b => `${blockHead({ ...b, count: b.items.length })}
       <div class="tiles tiles--vertical">${b.items.map(url => {
@@ -302,10 +314,18 @@
     } else if (video === "adobe") {
       src = `https://www-ccv.adobe.io/v1/player/ccv/${encodeURIComponent(id)}/embed?bgcolor=%23000000&autoplay=true&api_key=BehancePro2View`;
       r = ratio || "16/9";
-    } else {
+    } else if (video === "instagram") {
       src = `https://www.instagram.com/${kind}/${encodeURIComponent(id)}/embed/`;
       link = `https://www.instagram.com/${kind}/${encodeURIComponent(id)}/`;
       r = "instagram";
+    }
+    if (video === "file") {
+      r = ratio || "16/9";
+      frame.dataset.ratio = r;
+      frame.style.setProperty("--ratio", r);
+      frame.innerHTML = `<video src="${esc(el.dataset.src)}" ${el.dataset.poster ? `poster="${esc(el.dataset.poster)}"` : ""} controls autoplay playsinline></video>`;
+      playerLink.hidden = true;
+      return player.showModal();
     }
     frame.dataset.ratio = r;
     frame.style.setProperty("--ratio", r === "instagram" ? "" : r);

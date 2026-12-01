@@ -12,6 +12,8 @@
     { type: "featured", id: "youtubeId", label?: "..." }            -> grande vidéo YouTube
     { type: "adobe", title?: "...", text?: "...", items: [{ id: "xxxx", ratio: "9/16" | "16/9" | "4/3" }] }
     { type: "instagram", title?: "...", items: ["https://www.instagram.com/reel/.../", ...] }
+    { type: "video", title?: "...", items: [{ src: "assets/video/xxx.mp4", cover: "video-xxx", ratio: "9/16" | "16/9", label?: "..." }] }
+                                                                     -> vidéo MP4 hébergée sur le site
 
   Les images sont dans assets/img/ (grand format) et assets/img/thumb/ (miniatures),
   on les référence par leur nom sans extension.
@@ -165,6 +167,14 @@ window.PROJECTS = [
           { id: "4czYP4Cefbr", ratio: "16/9" },
           { id: "39cc2vmXK_3", ratio: "16/9" },
           { id: "R3KyLKr2mTf", ratio: "16/9" }
+        ]
+      },
+      {
+        type: "video",
+        title: "Vivacy",
+        items: [
+          { src: "assets/video/vivacy-1.mp4", cover: "video-vivacy-1", ratio: "9/16" },
+          { src: "assets/video/vivacy-2.mp4", cover: "video-vivacy-2", ratio: "9/16" }
         ]
       }
     ]
