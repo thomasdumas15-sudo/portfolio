@@ -13,7 +13,7 @@
      Chaque image existe en 900 px (thumb/) et 1800 px, en .avif et .jpg.
      `sizes` indique au navigateur la largeur affichée pour choisir la bonne. */
   // Version des images : à augmenter après avoir remplacé des fichiers, pour forcer leur rechargement.
-  const V = "?v=3";
+  const V = "?v=4";
   function pic(name, { alt = "", sizes = "(max-width: 720px) 100vw, 50vw", eager = false, cls = "" } = {}) {
     const [w, h] = M[name] || [1600, 1200];
     const base = `assets/img/`;
@@ -217,7 +217,7 @@
             `<button type="button" class="cv-tab" data-cv="${i}" aria-pressed="${i === 0}">${esc(c.lang)}</button>`).join("")}</div>
           <a class="cv-preview" href="${esc(cvs[0].file)}" target="_blank" rel="noopener">
             <picture><source type="image/avif" srcset="${esc(cvs[0].preview.replace(/\.jpg$/, ".avif"))}${V}">
-            <img src="${esc(cvs[0].preview)}" width="989" height="1400" alt="Aperçu du CV de Thomas Dumas" loading="lazy"></picture>
+            <img src="${esc(cvs[0].preview)}${V}" width="989" height="1400" alt="Aperçu du CV de Thomas Dumas" loading="lazy"></picture>
           </a>
           <figcaption>Cliquer sur l'aperçu pour ouvrir le PDF</figcaption>
         </figure>` : ""}
@@ -367,7 +367,7 @@
       fig.querySelectorAll("[data-cv]").forEach(t => t.setAttribute("aria-pressed", t === tab));
       fig.querySelector(".cv-preview").href = c.file;
       fig.querySelector(".cv-preview source").srcset = c.preview.replace(/\.jpg$/, ".avif") + V;
-      fig.querySelector(".cv-preview img").src = c.preview;
+      fig.querySelector(".cv-preview img").src = c.preview + V;
     }
   });
 
